@@ -1,0 +1,394 @@
+Q1: B
+
+Q2: Output: 3:2 Integer division removes the decimal part, so 17 / 5 is
+3. The remainder of 17 divided by 5 is 2.
+
+Q3: C
+
+Q4: Output: 6 10 x++ uses the current value (4), then increments x to 5.
+++x increments it again to 6 and uses 6. So y = 4 + 6 = 10.
+
+Q5: int age = scanner.nextInt(); scanner.nextLine(); // consume the
+remaining newline String name = scanner.nextLine();
+
+Q6: B
+
+Q7: true false true s1 and s2 refer to the same pooled String object.
+new String(“java”) creates a separate object, so s1 == s3 is false.
+equals() compares the text, so it returns true.
+
+Q8: C
+
+Q9: public static boolean isPalindrome(String text) { String value =
+text.trim().toLowerCase(); int left = 0; int right = value.length() - 1;
+
+    while (left < right) {
+        if (value.charAt(left) != value.charAt(right)) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+
+}
+
+Q10: C
+
+Q11: Output: 0,7,3 New int array elements are initialized to 0 by
+default. The value at index 1 is then set to 7, and the array length is
+3.
+
+Q12: Java always passes arguments by value. For a primitive, the method
+receives a copy of the value. For an object or array, it receives a copy
+of the reference, not the original reference variable. The method can
+use that copied reference to change the object’s contents, and the
+caller will see the change. For example: static void change(int[]
+values) { values[0] = 99; } If the caller passes an array, its first
+element becomes 99. Reassigning the parameter to a new array would not
+change the caller’s variable.
+
+Q13: C
+
+Q14: When a class declares any constructor, Java does not generate the
+default no-argument constructor. Add one explicitly if it is needed:
+class Student { Student(String name) { // initialize the student }
+
+    Student() {
+        // no-argument constructor
+    }
+
+}
+
+Q15: B
+
+Q16: Overloading means using the same method name with different
+parameter lists. The compiler chooses the matching overload at compile
+time. Overriding happens when a subclass provides its own implementation
+of an inherited method with the same signature. The actual object’s type
+determines which overridden method runs at runtime. Overriding provides
+runtime polymorphism, while overloading is compile-time polymorphism.
+
+Q17: Output: Cat The variable is declared as Animal, but it refers to a
+Cat object. Java uses the actual object’s overridden method at runtime,
+so Cat.sound() is called.
+
+Q18: C
+
+Q19: Composition is useful when one class has or uses another class,
+rather than being a specialized type of it. For example, a Car has an
+Engine, so the Car can contain an Engine object. This keeps the classes
+more independent and makes changes easier. Deep inheritance hierarchies
+can become difficult to understand and maintain because changes in a
+parent class may affect many child classes.
+
+Q20: B
+
+Q21: The code removes “Ali” from the list while using an enhanced for
+loop. In this exact example, it may finish without printing anything or
+throwing ConcurrentModificationException: after the removal, the
+iterator’s hasNext() check can return false, so next() is not called
+again. However, modifying an ArrayList directly during an enhanced for
+loop is unsafe and can cause ConcurrentModificationException in other
+cases. Use an Iterator and its remove() method, or removeIf().
+
+Q22: ArrayList provides fast indexed access because elements are stored
+in an array. Inserting or removing in the middle usually requires
+shifting elements. LinkedList has slower indexed access because it must
+move through nodes, but insertion or removal is efficient once the
+required node is reached. ArrayList is usually a good choice for
+frequent reading and indexed access; LinkedList can suit workloads with
+frequent changes through an iterator.
+
+Q23: B
+
+Q24: TreeSet needs a way to compare Employee objects. Employee must
+either implement Comparable and define compareTo(), or the TreeSet must
+be created with a Comparator. The comparison should provide a consistent
+ordering and should return zero for values that the set should treat as
+duplicates.
+
+Q25: A
+
+Q26: equals(Person other) is an overload, not an override, because
+Object defines equals(Object). Collections generally call
+equals(Object), so the custom comparison may not be used. Override it
+with the correct signature: @Override public boolean equals(Object obj)
+{ if (this == obj) return true; if (!(obj instanceof Person)) return
+false; Person other = (Person) obj; return /* compare the relevant
+fields */; } The class should also override hashCode() consistently.
+
+Q27: C
+
+Q28: Exception is the parent class of IOException. A catch for Exception
+placed first already catches IOException, making the later catch
+unreachable. Put the more specific exception first: try { // code that
+may throw IOException } catch (IOException e) { // handle the I/O
+problem } catch (Exception e) { // handle other exceptions }
+
+Q29: throw is used inside a method or block to actually throw an
+exception. throws appears in a method declaration to say which
+exceptions may be passed to the caller. A custom checked exception can
+represent a condition the caller is expected to handle. A custom
+unchecked exception is suitable for programming errors or conditions
+callers are not normally required to catch.
+
+Q30: C
+
+Q31: Output: 2 filter() keeps the even values, giving 2, 2, and 4.
+distinct() removes the duplicate 2, leaving 2 and 4. count() returns 2
+and is the terminal operation that executes the stream pipeline.
+
+Q32: List names = employees.stream() .filter(e -> e.getSalary() >
+threshold) .sorted(Comparator.comparing(Employee::getSalary).reversed())
+.map(Employee::getName) .collect(Collectors.toList());
+
+Q33: Optional represents a value that may or may not be present and
+helps make the absence explicit. Optional.of(value) requires a non-null
+value. ofNullable(value) allows null and creates an empty Optional when
+needed. orElse(defaultValue) returns the value or a fallback.
+orElseThrow() returns the value or throws an exception if it is empty.
+ifPresent(action) runs the action only when a value exists.
+
+Q34: Create a PaymentStrategy interface with a pay(amount) method.
+CashPayment, CardPayment, and WalletPayment implement that interface and
+each contains its own payment logic. A PaymentService (the context)
+receives a PaymentStrategy and calls its pay() method without needing to
+know the details. A new payment type can be added as another strategy
+without changing the existing context code.
+
+Q35: This violates the Single Responsibility Principle because the class
+has several reasons to change: file reading, data validation, and
+notification sending. Split these tasks into separate classes, such as
+FileReader, DataValidator, and NotificationService, and let a
+coordinating class use them. Factory Method is useful when object
+creation depends on which implementation is needed. Singleton can be
+used when one shared instance is appropriate, such as a configuration
+service, though it should be used carefully.
+
+Q36: B
+
+Q37: In Oracle, use an identity column instead of AUTO_INCREMENT: CREATE
+TABLE students ( id NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+name VARCHAR2(50) NOT NULL );
+
+Q38: PRIMARY KEY uniquely identifies each row and does not allow NULL. A
+table can have only one primary key constraint, although it may contain
+multiple columns. UNIQUE also prevents duplicate values, but a table can
+have more than one UNIQUE constraint. In Oracle, a UNIQUE constraint
+allows NULL values, unlike a primary key.
+
+Q39: C
+
+Q40: CREATE TABLE students ( id NUMBER GENERATED BY DEFAULT AS IDENTITY
+PRIMARY KEY, name VARCHAR2(100) NOT NULL, email VARCHAR2(255) UNIQUE,
+age NUMBER CHECK (age >= 16) );
+
+Q41: B
+
+Q42: COUNT(*) = 4 COUNT(DISTINCT salary) = 3 AVG(salary) = 4250 There
+are four rows and three different salary values. The average is (3000 +
+4000 + 4000 + 6000) / 4 = 4250.
+
+Q43: SELECT department_id, AVG(salary) FROM employees GROUP BY
+department_id; Every selected column that is not inside an aggregate
+function must appear in the GROUP BY clause. employee_name is not
+grouped or aggregated, so it cannot be selected in this query.
+
+Q44: B
+
+Q45: SELECT department_id, COUNT() AS employee_count FROM employees
+GROUP BY department_id HAVING COUNT() > 5 ORDER BY employee_count DESC;
+
+Q46: INNER JOIN returns only rows that match in both tables. LEFT OUTER
+JOIN returns all rows from the left table and matching rows from the
+right; unmatched right-side columns are NULL. RIGHT OUTER JOIN does the
+opposite and keeps all rows from the right table. FULL OUTER JOIN keeps
+matched rows and also unmatched rows from both tables, filling the
+missing side with NULL.
+
+Q47: SELECT d.department_id, d.department_name, e.employee_name FROM
+departments d LEFT JOIN employees e ON d.department_id =
+e.department_id; The LEFT JOIN keeps every department, even if it has no
+employees.
+
+Q48: The columns from the right table contain NULL for a left-table row
+with no match. COUNT(*) counts the joined row, so it returns 1 for that
+row. COUNT(right_table.primary_key) ignores NULL and therefore returns 0
+for that row.
+
+Q49: A
+
+Q50: SELECT employee_name, salary, CASE WHEN salary >= 10000 THEN ‘High’
+WHEN salary >= 5000 THEN ‘Medium’ ELSE ‘Low’ END AS salary_level FROM
+employees;
+
+Q51: A single-row subquery returns one row and can be used with
+single-value comparison operators such as =. A multiple-row subquery
+returns several rows. IN checks whether a value matches any value in the
+returned list. ANY makes the comparison true if it is true for at least
+one returned value. ALL makes it true only if it is true for every
+returned value.
+
+Q52: SELECT employee_id, employee_name, salary FROM employees WHERE
+salary > ( SELECT AVG(salary) FROM employees );
+
+Q53: Using = with a subquery that returns several rows causes an error
+because = expects one value. Use IN when checking for a match in the
+returned set, for example: SELECT employee_name FROM employees WHERE
+department_id IN ( SELECT department_id FROM departments WHERE
+location_id = location_value ); Here, location_value represents the
+location value required by the question’s actual data.
+
+Q54: B
+
+Q55: DELETE removes rows from a table, while UPDATE changes values in
+existing rows. WHERE specifies which rows should be affected. Without
+WHERE, DELETE removes all rows, and UPDATE changes the specified columns
+in every row.
+
+Q56: ROLLBACK cancels the uncommitted changes made by the transaction,
+including the first successful update. This is important because both
+account updates should be treated as one unit: either both succeed and
+are committed, or neither change remains.
+
+Q57: BEGIN UPDATE accounts SET balance = balance - transfer_amount WHERE
+account_id = source_account_id;
+
+    UPDATE accounts
+    SET balance = balance + transfer_amount
+    WHERE account_id = destination_account_id;
+
+    COMMIT;
+
+EXCEPTION WHEN OTHERS THEN ROLLBACK; RAISE; END; / The ROLLBACK belongs
+in the exception-handling section so a failure cancels the uncommitted
+transfer. The account IDs and transfer amount are input values supplied
+by the application or procedure.
+
+Q58: Use a correlated subquery that compares each employee’s salary with
+the average salary for that employee’s department: SELECT e.employee_id,
+e.employee_name, e.department_id, e.salary FROM employees e WHERE
+e.salary > ( SELECT AVG(e2.salary) FROM employees e2 WHERE
+e2.department_id = e.department_id ); The inner query refers to
+e.department_id from the current outer row, so it calculates the average
+for that employee’s department.
+
+Q59: Departments can have many doctors, and each doctor belongs to a
+department. A doctor can have many appointments, and a patient can also
+have many appointments; each appointment links one doctor with one
+patient. Prescriptions can be linked to appointments or patients,
+depending on the design. Medicines and prescriptions may have a
+many-to-many relationship, so a junction table such as
+Prescription_Items can store the medicine, prescription, dose, and
+quantity. Primary keys identify records, while foreign keys connect
+related records and maintain referential integrity.
+
+Q60: C
+
+Q61: B
+
+Q62: The browser sends an HTTP request to the web server. The web
+container receives it, finds the matching servlet, and passes the
+request to it. The servlet processes the request, possibly using
+application or database classes, and prepares a response. The container
+sends the HTTP response back to the browser, which displays the result.
+
+Q63: C
+
+Q64: False. A servlet container normally creates one servlet instance
+and uses it to handle multiple requests, often on different threads.
+This means requests can run concurrently. Shared mutable instance fields
+can therefore cause race conditions, so request-specific data should be
+kept in local variables or request attributes.
+
+Q65: Two requests may run at the same time on the same servlet instance.
+One request can overwrite the instance field while another request is
+using it, causing one user to see another user’s name. Store the
+username in a local variable inside doGet(), or use request/session
+attributes as appropriate, rather than a shared instance field.
+
+Q66: C
+
+Q67: GET places form values in the URL query string. It is commonly used
+to retrieve information and is suitable for requests that can be
+bookmarked or shared. POST sends form values in the request body and is
+commonly used to submit data or perform changes. POST does not by itself
+provide encryption; HTTPS is needed to protect data in transit.
+
+Q68: @WebServlet(“/students”) public class StudentsServlet extends
+HttpServlet { @Override protected void doGet(HttpServletRequest request,
+HttpServletResponse response) throws ServletException, IOException {
+String id = request.getParameter(“id”); // Use id to retrieve the
+requested student } }
+
+Q69: B
+
+Q70: RequestDispatcher.forward() forwards the same request to another
+server-side resource. The browser does not make a new request, the URL
+usually stays the same, and request attributes remain available.
+response.sendRedirect() sends a redirect response to the browser, which
+then makes a new request to the target URL. The original request
+attributes are not carried into that new request.
+
+Q71: Set the response encoding and content type before calling
+getWriter(): response.setContentType(“text/html; charset=UTF-8”);
+response.setCharacterEncoding(“UTF-8”); PrintWriter out =
+response.getWriter();
+
+Q72: D
+
+Q73: ServletConfig contains configuration information for one particular
+servlet, while ServletContext is shared by the whole web application.
+Use init-param for settings that belong to a specific servlet. Use
+context-param for application-wide settings that multiple components may
+need.
+
+Q74: List students = studentService.getAllStudents();
+request.setAttribute(“students”, students);
+
+RequestDispatcher dispatcher =
+request.getRequestDispatcher(“/WEB-INF/views/students.jsp”);
+dispatcher.forward(request, response);
+
+Q75: A
+
+Q76: Putting database code in a JSP mixes presentation with business and
+data-access logic, which goes against MVC and makes the page harder to
+maintain. The Controller servlet should handle the request, the Service
+layer should contain business logic, and the DAO should perform database
+operations. The controller then places the result in request attributes
+and forwards to the JSP, which displays it.
+
+Q77: The Model represents the application’s data and business rules. The
+View displays information to the user, and the Controller handles
+incoming requests and coordinates the flow. The browser sends a request
+to the Controller servlet. The controller calls the Service, which
+applies business rules and uses the DAO to access the database. The
+result returns to the controller, which stores it in request attributes
+and forwards to the JSP. The JSP uses the attributes to render the
+response.
+
+Q78: Read the username and password from the login request. Send them to
+the authentication/service layer and verify the credentials against the
+stored password hash. If they are valid, create or renew the session and
+store the authenticated user in it: HttpSession session =
+request.getSession(); session.setAttribute(“loggedInUser”, user); Then
+redirect to the appropriate page. For logout, invalidate the session:
+HttpSession session = request.getSession(false); if (session != null) {
+session.invalidate(); } Passwords should never be stored as plain text.
+
+Q79: Opening a new database connection for every request creates
+overhead and can use up database resources when many requests arrive. A
+connection pool keeps a set of reusable connections. Tomcat can manage a
+DataSource backed by that pool, and the application can look it up
+through JNDI. The application borrows a connection when needed and
+closes it after use, which returns it to the pool rather than
+necessarily closing the physical database connection.
+
+Q80: Storing plain-text passwords is dangerous because anyone who gets
+access to the database can read them. Passwords should be stored as
+salted, secure password hashes, using an appropriate password-hashing
+algorithm. Building SQL by concatenating user input can allow SQL
+injection. Use PreparedStatement with placeholders and bind values using
+setter methods, rather than joining input directly into the SQL string.
