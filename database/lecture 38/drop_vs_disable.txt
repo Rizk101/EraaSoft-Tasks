@@ -1,0 +1,21 @@
+DROP CONSTRAINT vs DISABLE CONSTRAINT
+
+Difference
+- DROP removes the constraint from the database permanently.
+- DISABLE turns the constraint off temporarily.
+
+When to use
+- DROP: when the rule is no longer needed, or you want to replace it with a new one.
+- DISABLE: when you need to skip the check for a while, such as during bulk inserts or data migration.
+
+What happens to the constraint
+- DROP: its definition is deleted. To get it back, you must create it again with ADD CONSTRAINT.
+- DISABLE: its definition stays in the database but is not enforced. You can turn it back on with ENABLE CONSTRAINT.
+
+Note: In Oracle, ENABLE also checks the existing data by default, and it fails if any row breaks the rule.
+
+Example
+ALTER TABLE Orders DROP CONSTRAINT fk_customer_order;
+
+ALTER TABLE Orders DISABLE CONSTRAINT fk_customer_order;
+ALTER TABLE Orders ENABLE CONSTRAINT fk_customer_order;
